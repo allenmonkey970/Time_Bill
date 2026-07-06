@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TimeBill — Track time, bill clients</title>
+<meta name="description" content="TimeBill helps freelancers clock in and out, track work hours, and export clean, client-ready invoices in minutes." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%234f46e5%22/><text x=%2250%22 y=%2266%22 font-size=%2254%22 font-family=%22Arial%22 fill=%22white%22 text-anchor=%22middle%22>T</text></svg>" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<div id="app">
+  <nav class="nav" aria-label="Primary">
+    <div class="nav-brand">
+      <span class="nav-brand-mark">T</span>
+      <span class="nav-brand-text">TimeBill</span>
+    </div>
+    <div class="nav-items">
+      <button class="nav-item active" data-view="dashboard" type="button">
+        <span class="nav-icon" aria-hidden="true">⏱</span><span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-view="entries" type="button">
+        <span class="nav-icon" aria-hidden="true">📋</span><span>Time Entries</span>
+      </button>
+      <button class="nav-item" data-view="clients" type="button">
+        <span class="nav-icon" aria-hidden="true">👥</span><span>Clients</span>
+      </button>
+      <button class="nav-item" data-view="invoices" type="button">
+        <span class="nav-icon" aria-hidden="true">🧾</span><span>Invoices</span>
+      </button>
+      <button class="nav-item" data-view="settings" type="button">
+        <span class="nav-icon" aria-hidden="true">⚙</span><span>Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main">
+    <section id="view-dashboard" class="view active" data-view="dashboard">
+      <div id="dashboard-root" class="view-root"></div>
+    </section>
+    <section id="view-entries" class="view" data-view="entries">
+      <div id="entries-root" class="view-root"></div>
+    </section>
+    <section id="view-clients" class="view" data-view="clients">
+      <div id="clients-root" class="view-root"></div>
+    </section>
+    <section id="view-invoices" class="view" data-view="invoices">
+      <div id="invoices-root" class="view-root"></div>
+    </section>
+    <section id="view-settings" class="view" data-view="settings">
+      <div id="settings-root" class="view-root"></div>
+    </section>
+  </main>
+</div>
+
+<div id="modal-backdrop" class="modal-backdrop hidden">
+  <div id="modal-content" class="modal" role="dialog" aria-modal="true"></div>
+</div>
+
+<div id="invoice-overlay" class="invoice-overlay hidden">
+  <div class="invoice-overlay-bar no-print">
+    <button id="invoice-close-btn" class="btn" type="button">✕ Close</button>
+    <div class="spacer"></div>
+    <button id="invoice-mark-paid-btn" class="btn" type="button"></button>
+    <button id="invoice-csv-btn" class="btn" type="button">Export CSV</button>
+    <button id="invoice-print-btn" class="btn btn-primary" type="button">Print / Save PDF</button>
+  </div>
+  <div class="invoice-sheet-wrap">
+    <div id="invoice-sheet" class="invoice-sheet"></div>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
