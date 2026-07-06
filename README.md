@@ -1,5 +1,4 @@
 # Time_Bill
-
 TimeBill is a vibe coded app that helps freelancers and small teams clock in and out, track work hours, and export clean, client-ready invoices in minutes.
 
 It's a zero-dependency static site (plain HTML/CSS/JS, no build step) that stores everything locally in the browser via `localStorage`.
